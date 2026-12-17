@@ -31890,9 +31890,9 @@ var common2 = `precision highp float;varying vec2 vUv;varying vec3 vView;uniform
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);}vec3 spectrum(float t){return .55+.45*cos(6.283*(t+vec3(0.,.32,.66)));}
 float phase(vec3 V,out float lens){float aa=clamp(1.-fwidth(vUv.x*uPitch)*1.5,0.,1.);float a=degrees(atan(V.x,max(V.z,.05)))+(vUv.x-.5)*uSweep;float t=min(abs(a)/uFlip,1.);lens=fract(vUv.x*uPitch)-.5;t+=lens*uStripe*.5*aa;return clamp(t,0.,1.);}
 vec3 tri3(vec3 a,vec3 m,vec3 b,float t){float w=uSoft*.5;float m1=smoothstep(.3046-w,.3046+w,t);float m2=smoothstep(.699-w,.699+w,t);return mix(mix(a,m,m1),b,m2);}
-float tri3f(float a,float m,float b,float t){float w=uSoft*.5;float m1=smoothstep(.3046-w,.3046+w,t);float m2=smoothstep(.699-w,.699+w,t);return mix(mix(a,m,m1),b,m2);}vec2 artUV(vec3 V,float lens){return clamp(vUv+V.xy/max(abs(V.z),.35)*uDepth*.14+vec2(lens*uRefract/uPitch,0.),0.,1.);}float faceProtect(){return smoothstep(.9,1.2,length((vUv-uFace.xy)/max(uFace.zw,vec2(.001))));}
+float tri3f(float a,float m,float b,float t){float w=uSoft*.5;float m1=smoothstep(.3046-w,.3046+w,t);float m2=smoothstep(.699-w,.699+w,t);return mix(mix(a,m,m1),b,m2);}vec2 artUV(vec3 V,float lens){return clamp(vUv+V.xy/max(abs(V.z),.35)*uDepth*.14+vec2(lens*uRefract/uPitch,0.),0.,1.);}float faceProtect(){return smoothstep(.9,1.2,length((vUv-uFace.xy)/max(uFace.zw,vec2(.001))));}float edgeMask(){vec2 e=min(vUv,1.-vUv);float d=min(e.x,e.y);return smoothstep(0.,.016,d);}float roundMask(float r){vec2 q=abs(vUv-.5)-(.5-r);float d=length(max(q,0.))-r;return smoothstep(.012,0.,d);}
 `;
-var front = common2 + `void main(){vec3 V=normalize(vView);float lens;float m=phase(V,lens);vec2 uv=artUV(V,lens);vec3 base=tri3(texture2D(tA,uv).rgb,texture2D(tM,uv).rgb,texture2D(tB,uv).rgb,m);float v=degrees(atan(V.x,max(V.z,.05)))+(vUv.x-.5)*uSweep;float amt=abs(clamp(v/uFlip,-1.,1.));float g=clamp(length(uPointer),0.,1.);float bright=1.+.30*g;vec2 uvFace=clamp(uv-uPointer*vec2(.038,.022),0.,1.);vec3 spSoft=texture2D(tSpecSoft,uvFace).rgb;vec3 spHard=texture2D(tSpecHard,uvFace).rgb;float nh=clamp(smoothstep(.15,.85,amt)*.55+g*.65,0.,1.);vec3 faceSpec=mix(spSoft,spHard,nh)*bright;vec2 uvEye=clamp(vUv-uPointer*vec2(.0039,.0026),0.,1.);vec3 eyeSpec=texture2D(tSpecEye,uvEye).rgb*(1.-.40*g);vec2 uvHair=clamp(vUv-uPointer*vec2(.045,.024),0.,1.);float hairPtr=exp(-pow(distance(vUv,(uPointer*.5+.5)),2.)/0.045);float bangsMask=1.-smoothstep(0.34,0.38,vUv.x)*smoothstep(0.66,0.62,vUv.x)*smoothstep(0.56,0.60,vUv.y)*smoothstep(0.80,0.76,vUv.y);vec3 hairSpec=vec3(0.);vec2 uvHL=clamp(vUv-uPointer*vec2(.030,.016)+vec2(uPointer.y*.0016,-uPointer.x*.0010),0.,1.);float sp=.05+(uPointer.y*.5+.5)*.70+.012*sin(uTime*1.1);float sc=vUv.y-vUv.x*.18;float band=exp(-pow((sc-sp)/.065,2.));vec3 hairlineSpec=vec3(0.);vec2 uvBag=clamp(vUv-uPointer*vec2(.026,.014),0.,1.);vec3 bagSpec=texture2D(tSpecBag,uvBag).rgb*bright;vec3 c=base+faceSpec+eyeSpec+hairSpec+hairlineSpec+bagSpec;vec4 txt=texture2D(tText,vUv);c=mix(c,txt.rgb,txt.a);gl_FragColor=vec4(pow(max(c,vec3(0.)),vec3(2.2)),1.);
+var front = common2 + `void main(){vec3 V=normalize(vView);float lens;float m=phase(V,lens);vec2 uv=artUV(V,lens);vec3 base=tri3(texture2D(tA,uv).rgb,texture2D(tM,uv).rgb,texture2D(tB,uv).rgb,m);float v=degrees(atan(V.x,max(V.z,.05)))+(vUv.x-.5)*uSweep;float amt=abs(clamp(v/uFlip,-1.,1.));float g=clamp(length(uPointer),0.,1.);float bright=1.+.30*g;vec2 uvFace=clamp(uv-uPointer*vec2(.038,.022),0.,1.);vec3 spSoft=texture2D(tSpecSoft,uvFace).rgb;vec3 spHard=texture2D(tSpecHard,uvFace).rgb;float nh=clamp(smoothstep(.15,.85,amt)*.55+g*.65,0.,1.);vec3 faceSpec=mix(spSoft,spHard,nh)*bright;vec2 uvEye=clamp(vUv-uPointer*vec2(.0039,.0026),0.,1.);vec3 eyeSpec=texture2D(tSpecEye,uvEye).rgb*(1.-.40*g);vec2 uvHair=clamp(vUv-uPointer*vec2(.045,.024),0.,1.);float hairPtr=exp(-pow(distance(vUv,(uPointer*.5+.5)),2.)/0.045);float bangsMask=1.-smoothstep(0.34,0.38,vUv.x)*smoothstep(0.66,0.62,vUv.x)*smoothstep(0.56,0.60,vUv.y)*smoothstep(0.80,0.76,vUv.y);vec3 hairSpec=vec3(0.);vec2 uvHL=clamp(vUv-uPointer*vec2(.030,.016)+vec2(uPointer.y*.0016,-uPointer.x*.0010),0.,1.);float sp=.05+(uPointer.y*.5+.5)*.70+.012*sin(uTime*1.1);float sc=vUv.y-vUv.x*.18;float band=exp(-pow((sc-sp)/.065,2.));vec3 hairlineSpec=vec3(0.);vec2 uvBag=clamp(vUv-uPointer*vec2(.026,.014),0.,1.);vec3 bagSpec=texture2D(tSpecBag,uvBag).rgb*bright;vec3 c=base+faceSpec+eyeSpec+hairSpec+hairlineSpec+bagSpec;vec4 txt=texture2D(tText,vUv);c=mix(c,txt.rgb,txt.a);float em=edgeMask();c=mix(vec3(2.45,2.38,2.40),c,em);float rm=roundMask(0.09);if(rm<.5)discard;gl_FragColor=vec4(pow(max(c,vec3(0.)),vec3(2.2)),1.);
 #include <colorspace_fragment>
 }`;
 var effect = (kind) => common2 + `void main(){vec3 V=normalize(vView);float lens;float m=phase(V,lens);vec2 uv=artUV(V,lens);vec3 c=vec3(0.);float a=0.;` + (kind === "foil" ? `float w=.5+.5*sin((vUv.x*.848-vUv.y*.530+V.x*2.4)*6.283*.55+7.*noise(vUv*1.5+V.xy*2.4));c=vec3(2.95,3.05,3.35);a=w*uFoil*.16;` : kind === "lines" ? `float line=tri3f(texture2D(tLineA,uv).r,texture2D(tLineM,uv).r,texture2D(tLineB,uv).r,m);float sweep=.2+.8*pow(.5+.5*sin((vUv.x+vUv.y*.4+V.x*2.)*6.283),4.);a=line*uGlow*.10*sweep*faceProtect();c=vec3(3.0,3.05,3.15);` : `vec2 q=vUv*26.;vec2 id=floor(q),f=fract(q)-.5;float seed=hash(id);float depth=fract(seed*3.71);float fall=mod(seed*1.37+uTime*(.08+.10*depth),1.);vec2 p=f;float sway=sin(uTime*(.8+depth*.6)+seed*20.)*.10;p.x+=sway;p.y=.5-fall;vec2 spUv=vec2(p.x/.16,p.y/(.16*1.5))+.5;float flake=texture2D(tSnow,clamp(spUv,0.,1.)).r;float tw=.7+.3*sin(uTime*1.5+seed*30.);float bgMask=texture2D(tMaskBg,vUv).r;a=flake*step(.70,seed)*uParticles*bgMask*(.4+.6*depth)*tw;c=vec3(3.1,3.15,3.25);`) + `if(a<.0001)discard;gl_FragColor=vec4(c,a);
@@ -31901,6 +31901,33 @@ var effect = (kind) => common2 + `void main(){vec3 V=normalize(vView);float lens
 function material(fragment2, transparent = false) {
   return new ShaderMaterial({ uniforms, vertexShader: vertex2, fragmentShader: fragment2, transparent, depthWrite: !transparent, side: FrontSide });
 }
+var backShader = common2 + `
+uniform sampler2D tBack;
+void main(){
+  vec2 buv=vec2(1.-vUv.x,vUv.y);
+  // \u8F7B\u5FAE\u53CC\u7EBF\u6027\u67D4\u5316\u5E95\u56FE\uFF0C\u538B\u6389 JPEG \u9897\u7C92
+  vec3 base=texture2D(tBack,buv).rgb;
+  vec3 base2=texture2D(tBack,buv+vec2(0.0012,-0.0012)).rgb;
+  base=mix(base,base2,.35);
+  vec3 V=normalize(vView);
+  float g=clamp(length(uPointer),0.,1.);
+  // \u67D4\u5316\u7B94\u7EB9\uFF1Anoise \u5E45\u5EA6\u6536\u7A84\u3001\u4EAE\u7EB9\u8FC7\u6E21\u653E\u5BBD\uFF0C\u907F\u514D\u9897\u7C92\u7C97\u7CD9\u611F
+  float foil=.5+.5*sin((vUv.x*.848-vUv.y*.530+V.x*2.4)*6.283*.55+4.*noise(vUv*1.2+V.xy*2.));
+  foil=smoothstep(.35,.85,foil);
+  // \u5E95\u8272\u504F\u7C89\u7A0B\u5EA6\uFF1A\u7EA2 - \u84DD\uFF0C\u8D8A\u7C89\u8D8A\u5927
+  float pink=clamp((base.r-base.b)*2.2,0.,1.);
+  // \u6307\u9488\u9644\u8FD1\u67D4\u5149
+  float ptr=exp(-pow(distance(vUv,(uPointer*.5+.5)),2.)/0.05);
+  // \u767D\u7C89\u7B94\u8272\uFF1A\u767D\u7B94\u4E3A\u4E3B\uFF0C\u7C89\u533A\u53E0\u7C89\u7B94
+  vec3 pearl=vec3(2.62,2.58,2.60);
+  vec3 pinkGlow=vec3(2.7,2.18,2.34)*(pink*.5);
+  vec3 foilCol=mix(pearl,pinkGlow+vec3(2.62,2.58,2.60)*.5,pink);
+  vec3 glow=foilCol*(foil*uFoil*.12+ptr*.06*g+uGlow*.04);
+  vec3 c=base+glow;
+  float em=edgeMask();c=mix(vec3(2.42,2.36,2.38),c,em);float rm=roundMask(0.09);if(rm<.5)discard;
+  gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(2.2)),1.);
+  #include <colorspace_fragment>
+}`;
 function update() {
   $("angle").value = angle;
   $("angleValue").value = Math.round(angle) + "\xB0";
@@ -31912,10 +31939,7 @@ function setTilt(n) {
   gyro = false;
   angle = n;
   targetAngle = n;
-  targetTilt = 0;
-  tilt = 0;
   hover = false;
-  back = false;
   auto = false;
   px = py = tpx = tpy = 0;
   update();
@@ -31924,10 +31948,7 @@ function setPitch(n) {
   gyro = false;
   tilt = n;
   targetTilt = n;
-  angle = 0;
-  targetAngle = 0;
   hover = false;
-  back = false;
   auto = false;
   px = py = tpx = tpy = 0;
   update();
@@ -31955,15 +31976,19 @@ function resize() {
 async function init() {
   config = await fetch("card-config.json?v=3").then((r) => r.json());
   const loader = new TextureLoader();
-  const tex = await Promise.all([["rt_base_a", "jpg"], ["rt_base_m", "jpg"], ["rt_base_b", "jpg"], ["text", "png"], ["line_a", "png"], ["line_m", "png"], ["line_b", "png"], ["rt_spec_soft", "png"], ["rt_spec_hard", "png"], ["rt_spec_eye", "png"], ["rt_spec_hair", "png"], ["rt_spec_bag", "png"], ["rt_spec_hairline", "png"], ["rt_snow", "png"], ["rt_mask_bg", "png"]].map(([n, ext]) => loader.loadAsync("./assets/" + n + "." + ext + "?v=3")));
+  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "rt_spec_hair", "rt_spec_bag", "rt_spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=3")));
   tex.forEach((t) => {
     t.colorSpace = NoColorSpace;
     t.anisotropy = 8;
   });
   const l = config.lenticular, fx = config.effects || {};
   const b = config.identity?.face_box || [0, 0, 0, 0], iw = tex[0].image.width, ih = tex[0].image.height;
-  uniforms = { uRootInverse: { value: inverse }, tA: { value: tex[0] }, tM: { value: tex[1] }, tB: { value: tex[2] }, tText: { value: tex[3] }, tLineA: { value: tex[4] }, tLineM: { value: tex[5] }, tLineB: { value: tex[6] }, tSpecSoft: { value: tex[7] }, tSpecHard: { value: tex[8] }, tSpecEye: { value: tex[9] }, tSpecHair: { value: tex[10] }, tSpecBag: { value: tex[11] }, tSpecHairline: { value: tex[12] }, tSnow: { value: tex[13] }, tMaskBg: { value: tex[14] }, uFlip: { value: l.flipAngle }, uSoft: { value: l.softness }, uSweep: { value: l.sweep }, uPitch: { value: l.pitch }, uStripe: { value: l.stripe }, uRefract: { value: l.refract }, uDepth: { value: l.depth }, uFoil: { value: l.foil }, uParticles: { value: fx.particles ?? 0.65 }, uGlow: { value: fx.glow ?? 0.65 }, uTime: { value: 0 }, uPointer: { value: new Vector2(0, 0) }, uFace: { value: new Vector4((b[0] + b[2] / 2) / iw, 1 - (b[1] + b[3] / 2) / ih, b[2] / iw * 1.2, b[3] / ih * 1.25) } };
-  const mats = { web_front: material(front), web_foil: material(effect("foil"), true), web_lines: material(effect("lines"), true), web_particles: material(effect("particles"), true), web_edge: new MeshBasicMaterial({ color: 15265009 }), web_gold: new MeshBasicMaterial({ color: 15265009 }), web_back: new MeshBasicMaterial({ color: 1586769 }) };
+  uniforms = { uRootInverse: { value: inverse }, tA: { value: tex[0] }, tM: { value: tex[1] }, tB: { value: tex[2] }, tText: { value: tex[3] }, tLineA: { value: tex[4] }, tLineM: { value: tex[5] }, tLineB: { value: tex[6] }, tSpecSoft: { value: tex[7] }, tSpecHard: { value: tex[8] }, tSpecEye: { value: tex[9] }, tSpecHair: { value: tex[10] }, tSpecBag: { value: tex[11] }, tSpecHairline: { value: tex[12] }, tSnow: { value: tex[13] }, tMaskBg: { value: tex[14] }, uFlip: { value: l.flipAngle }, uSoft: { value: l.softness }, uSweep: { value: l.sweep }, uPitch: { value: l.pitch }, uStripe: { value: l.stripe }, uRefract: { value: l.refract }, uDepth: { value: l.depth }, uFoil: { value: l.foil }, uParticles: { value: fx.particles ?? 0.65 }, uGlow: { value: fx.glow ?? 0.65 }, uTime: { value: 0 }, uPointer: { value: new Vector2(0, 0) }, uFace: { value: new Vector4((b[0] + b[2] / 2) / iw, 1 - (b[1] + b[3] / 2) / ih, b[2] / iw * 1.2, b[3] / ih * 1.25) }, tBack: { value: null } };
+  uniforms.tBack.value = await loader.loadAsync("./assets/back_art.jpg?v=3");
+  uniforms.tBack.value.colorSpace = SRGBColorSpace;
+  uniforms.tBack.value.anisotropy = 8;
+  const edgeMat = new MeshBasicMaterial({ color: 16051953, side: DoubleSide });
+  const mats = { web_front: material(front), web_foil: material(effect("foil"), true), web_lines: material(effect("lines"), true), web_particles: material(effect("particles"), true), web_edge: edgeMat, web_gold: edgeMat, web_back: material(backShader) };
   const gltf = await new GLTFLoader().loadAsync("./assets/card.glb?v=3");
   root.add(gltf.scene);
   gltf.scene.traverse((o) => {
@@ -32053,6 +32078,10 @@ async function init() {
       if (Math.abs(targetAngle - angle) < 0.02) angle = targetAngle;
       if (Math.abs(targetTilt - tilt) < 2e-3) tilt = targetTilt;
       update();
+    } else {
+      hover = false;
+      angle = targetAngle;
+      tilt = targetTilt;
     }
     root.rotation.set(tilt, MathUtils.degToRad(angle) + (back ? Math.PI : 0), 0);
     root.updateMatrixWorld(true);
@@ -32077,6 +32106,13 @@ $("back").onclick = () => {
   back = !back;
   auto = false;
   gyro = false;
+  if (back) {
+    hover = false;
+    targetAngle = 0;
+    targetTilt = 0;
+    angle = 0;
+    tilt = 0;
+  }
   update();
 };
 $("effects-off").onclick = () => {
@@ -32114,16 +32150,17 @@ stage.onpointermove = (e) => {
     update();
     return;
   }
+  if (back) return;
   if (e.pointerType !== "mouse" || gyro) return;
   hover = true;
   auto = false;
-  back = false;
   targetAngle = MathUtils.clamp(nx * 32, -40, 40);
   targetTilt = MathUtils.clamp(-ny * 0.3, -0.42, 0.42);
   tpx = nx;
   tpy = ny;
 };
 stage.onpointerleave = () => {
+  if (back) return;
   if (!drag && !gyro) {
     hover = false;
     targetAngle = 0;
@@ -32146,7 +32183,7 @@ stage.onkeydown = (e) => {
 };
 init().catch((e) => {
   console.error(e);
-  window.__cardV3 = { ready: false, error: e.message };
+  window.__cardV3 = { ready: false, error: e.message, stack: e.stack };
 });
 /*! Bundled license information:
 
