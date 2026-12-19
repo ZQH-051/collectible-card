@@ -1,0 +1,42 @@
+{
+  "mode": "lenticular",
+  "title": "粉调冬日",
+  "subtitle": "冬日雪地树林 · 满版人像 · 反光实时跟随",
+  "technique": "单色原图 / 实时光影",
+  "tagline": "同一画面 · 光影跟随",
+  "edition": "002",
+  "collection": "人像闪卡",
+  "description": "满版人像铺满整张卡面，人物保持原片；冬日雪地光秃树林背景，空中零星小雪，A/M/B 无色彩切换，双眼、面部与衣料光泽随观看角度与指针实时跟随，轮廓与星尘光晕为雪白色。",
+  "states": {
+    "a": { "label": "A", "caption": "同一画面" },
+    "m": { "label": "M", "caption": "同一画面" },
+    "b": { "label": "B", "caption": "同一画面" }
+  },
+  "lenticular": {
+    "flipAngle": 27,
+    "softness": 0.18,
+    "pitch": 100,
+    "stripe": 0.0,
+    "sweep": 4,
+    "refract": 0.0,
+    "ridge": 0.5,
+    "depth": 0.03,
+    "foil": 0.23,
+    "cycle": false
+  },
+  "effects": {
+    "particles": 0.23,
+    "glow": 0.23
+  },
+  "identity": {
+    "face_box": [300, 600, 460, 350],
+    "method": "人物取自用户原片，五官、发型、姿态与服装保持原样；背景为冬日雪地光秃树林。A/M/B 三帧同一画面，反光层随指针/体感实时跟随，光晕为雪白色。"
+  },
+  "assets": {
+    "model": "./assets/card.glb",
+    "imageA": "./assets/image_a.png",
+    "imageB": "./assets/image_b.png",
+    "text": "./assets/text.png",
+    "imageM": "./assets/image_m.png"
+  }
+}
