@@ -31976,7 +31976,7 @@ function resize() {
 async function init() {
   config = await fetch("card-config.json?v=6").then((r) => r.json());
   const loader = new TextureLoader();
-  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "rt_spec_hair", "rt_spec_bag", "rt_spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=6")));
+  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "spec_hair", "spec_bag", "spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=6")));
   tex.forEach((t) => {
     t.colorSpace = NoColorSpace;
     t.anisotropy = 8;
