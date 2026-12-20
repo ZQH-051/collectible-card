@@ -31984,7 +31984,7 @@ async function init() {
   const l = config.lenticular, fx = config.effects || {};
   const b = config.identity?.face_box || [0, 0, 0, 0], iw = tex[0].image.width, ih = tex[0].image.height;
   uniforms = { uRootInverse: { value: inverse }, tA: { value: tex[0] }, tM: { value: tex[1] }, tB: { value: tex[2] }, tText: { value: tex[3] }, tLineA: { value: tex[4] }, tLineM: { value: tex[5] }, tLineB: { value: tex[6] }, tSpecSoft: { value: tex[7] }, tSpecHard: { value: tex[8] }, tSpecEye: { value: tex[9] }, tSpecHair: { value: tex[10] }, tSpecBag: { value: tex[11] }, tSpecHairline: { value: tex[12] }, tSnow: { value: tex[13] }, tMaskBg: { value: tex[14] }, uFlip: { value: l.flipAngle }, uSoft: { value: l.softness }, uSweep: { value: l.sweep }, uPitch: { value: l.pitch }, uStripe: { value: l.stripe }, uRefract: { value: l.refract }, uDepth: { value: l.depth }, uFoil: { value: l.foil }, uParticles: { value: fx.particles ?? 0.65 }, uGlow: { value: fx.glow ?? 0.65 }, uTime: { value: 0 }, uPointer: { value: new Vector2(0, 0) }, uFace: { value: new Vector4((b[0] + b[2] / 2) / iw, 1 - (b[1] + b[3] / 2) / ih, b[2] / iw * 1.2, b[3] / ih * 1.25) }, tBack: { value: null } };
-  uniforms.tBack.value = await loader.loadAsync("./assets/back_art.jpg?v=6");
+  uniforms.tBack.value = await loader.loadAsync("./assets/back_art.jpg?v=7");
   uniforms.tBack.value.colorSpace = SRGBColorSpace;
   uniforms.tBack.value.anisotropy = 8;
   const edgeMat = new MeshBasicMaterial({ color: 16051953, side: DoubleSide });
