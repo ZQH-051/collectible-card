@@ -21,7 +21,7 @@
     "refract": 0.0,
     "ridge": 0.5,
     "depth": 0.03,
-    "foil": 0.23,
+    "foil": 0.15,
     "cycle": false
   },
   "effects": {
