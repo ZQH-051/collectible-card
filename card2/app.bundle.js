@@ -31902,14 +31902,23 @@ function material(fragment2, transparent = false) {
   return new ShaderMaterial({ uniforms, vertexShader: vertex2, fragmentShader: fragment2, transparent, depthWrite: !transparent, side: FrontSide });
 }
 var backShader = common2 + `
-uniform sampler2D tBack;
+uniform sampler2D tBackA,tBackB;
 void main(){
   vec2 buv=vec2(1.-vUv.x,vUv.y);
-  // \u8F7B\u5FAE\u53CC\u7EBF\u6027\u67D4\u5316\u5E95\u56FE\uFF0C\u538B\u6389 JPEG \u9897\u7C92
-  vec3 base=texture2D(tBack,buv).rgb;
-  vec3 base2=texture2D(tBack,buv+vec2(0.0012,-0.0012)).rgb;
-  base=mix(base,base2,.35);
+  // \u4E24\u5E27\uFF1A\u5976\u6CB9\u7248 / \u5DE7\u514B\u529B\u7248\uFF0C\u5404\u81EA\u8F7B\u5FAE\u53CC\u7EBF\u6027\u67D4\u5316
+  vec3 a=texture2D(tBackA,buv).rgb;
+  vec3 a2=texture2D(tBackA,buv+vec2(0.0012,-0.0012)).rgb;a=mix(a,a2,.35);
+  vec3 b=texture2D(tBackB,buv).rgb;
+  vec3 b2=texture2D(tBackB,buv+vec2(0.0012,-0.0012)).rgb;b=mix(b,b2,.35);
   vec3 V=normalize(vView);
+  // \u4E09\u6001\uFF1A\u5F00\u573A\u5C45\u4E2D=\u5DE6\u767D\u5976\u6CB9/\u53F3\u9ED1\u5DE7\u514B\u529B\u5BF9\u534A\u62FC\uFF1B\u5DE6\u79FB=\u5168\u5976\u6CB9\uFF1B\u53F3\u79FB=\u5168\u5DE7\u514B\u529B
+  float px=uPointer.x;
+  float center=1.-smoothstep(.10,.26,abs(px));
+  float dir=smoothstep(.10,.28,px);
+  float side=smoothstep(.46,.54,buv.x);
+  vec3 split=mix(a,b,side);
+  vec3 full=mix(a,b,dir);
+  vec3 base=mix(full,split,center);
   float g=clamp(length(uPointer),0.,1.);
   // \u67D4\u5316\u7B94\u7EB9\uFF1Anoise \u5E45\u5EA6\u6536\u7A84\u3001\u4EAE\u7EB9\u8FC7\u6E21\u653E\u5BBD\uFF0C\u907F\u514D\u9897\u7C92\u7C97\u7CD9\u611F
   float foil=.5+.5*sin((vUv.x*.848-vUv.y*.530+V.x*2.4)*6.283*.55+4.*noise(vUv*1.2+V.xy*2.));
@@ -31983,10 +31992,13 @@ async function init() {
   });
   const l = config.lenticular, fx = config.effects || {};
   const b = config.identity?.face_box || [0, 0, 0, 0], iw = tex[0].image.width, ih = tex[0].image.height;
-  uniforms = { uRootInverse: { value: inverse }, tA: { value: tex[0] }, tM: { value: tex[1] }, tB: { value: tex[2] }, tText: { value: tex[3] }, tLineA: { value: tex[4] }, tLineM: { value: tex[5] }, tLineB: { value: tex[6] }, tSpecSoft: { value: tex[7] }, tSpecHard: { value: tex[8] }, tSpecEye: { value: tex[9] }, tSpecHair: { value: tex[10] }, tSpecBag: { value: tex[11] }, tSpecHairline: { value: tex[12] }, tSnow: { value: tex[13] }, tMaskBg: { value: tex[14] }, uFlip: { value: l.flipAngle }, uSoft: { value: l.softness }, uSweep: { value: l.sweep }, uPitch: { value: l.pitch }, uStripe: { value: l.stripe }, uRefract: { value: l.refract }, uDepth: { value: l.depth }, uFoil: { value: l.foil }, uParticles: { value: fx.particles ?? 0.65 }, uGlow: { value: fx.glow ?? 0.65 }, uTime: { value: 0 }, uPointer: { value: new Vector2(0, 0) }, uFace: { value: new Vector4((b[0] + b[2] / 2) / iw, 1 - (b[1] + b[3] / 2) / ih, b[2] / iw * 1.2, b[3] / ih * 1.25) }, tBack: { value: null } };
-  uniforms.tBack.value = await loader.loadAsync("./assets/back_art.jpg?v=6");
-  uniforms.tBack.value.colorSpace = SRGBColorSpace;
-  uniforms.tBack.value.anisotropy = 8;
+  uniforms = { uRootInverse: { value: inverse }, tA: { value: tex[0] }, tM: { value: tex[1] }, tB: { value: tex[2] }, tText: { value: tex[3] }, tLineA: { value: tex[4] }, tLineM: { value: tex[5] }, tLineB: { value: tex[6] }, tSpecSoft: { value: tex[7] }, tSpecHard: { value: tex[8] }, tSpecEye: { value: tex[9] }, tSpecHair: { value: tex[10] }, tSpecBag: { value: tex[11] }, tSpecHairline: { value: tex[12] }, tSnow: { value: tex[13] }, tMaskBg: { value: tex[14] }, uFlip: { value: l.flipAngle }, uSoft: { value: l.softness }, uSweep: { value: l.sweep }, uPitch: { value: l.pitch }, uStripe: { value: l.stripe }, uRefract: { value: l.refract }, uDepth: { value: l.depth }, uFoil: { value: l.foil }, uParticles: { value: fx.particles ?? 0.65 }, uGlow: { value: fx.glow ?? 0.65 }, uTime: { value: 0 }, uPointer: { value: new Vector2(0, 0) }, uFace: { value: new Vector4((b[0] + b[2] / 2) / iw, 1 - (b[1] + b[3] / 2) / ih, b[2] / iw * 1.2, b[3] / ih * 1.25) }, tBackA: { value: null }, tBackB: { value: null } };
+  uniforms.tBackA.value = await loader.loadAsync("./assets/back_a.jpg?v=12");
+  uniforms.tBackA.value.colorSpace = SRGBColorSpace;
+  uniforms.tBackA.value.anisotropy = 8;
+  uniforms.tBackB.value = await loader.loadAsync("./assets/back_b.jpg?v=12");
+  uniforms.tBackB.value.colorSpace = SRGBColorSpace;
+  uniforms.tBackB.value.anisotropy = 8;
   const edgeMat = new MeshBasicMaterial({ color: 16051953, side: DoubleSide });
   const mats = { web_front: material(front), web_foil: material(effect("foil"), true), web_lines: material(effect("lines"), true), web_particles: material(effect("particles"), true), web_edge: edgeMat, web_gold: edgeMat, web_back: material(backShader) };
   const gltf = await new GLTFLoader().loadAsync("./assets/card.glb?v=6");
@@ -32112,6 +32124,7 @@ $("back").onclick = () => {
     targetTilt = 0;
     angle = 0;
     tilt = 0;
+    tpx = tpy = px = py = 0;
   }
   update();
 };
@@ -32150,14 +32163,14 @@ stage.onpointermove = (e) => {
     update();
     return;
   }
-  if (back) return;
   if (e.pointerType !== "mouse" || gyro) return;
+  tpx = nx;
+  tpy = ny;
+  if (back) return;
   hover = true;
   auto = false;
   targetAngle = MathUtils.clamp(nx * 32, -40, 40);
   targetTilt = MathUtils.clamp(-ny * 0.3, -0.42, 0.42);
-  tpx = nx;
-  tpy = ny;
 };
 stage.onpointerleave = () => {
   if (back) return;
