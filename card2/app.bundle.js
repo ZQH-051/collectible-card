@@ -31974,9 +31974,9 @@ function resize() {
   camera.updateProjectionMatrix();
 }
 async function init() {
-  config = await fetch("card-config.json?v=8").then((r) => r.json());
+  config = await fetch("card-config.json?v=9").then((r) => r.json());
   const loader = new TextureLoader();
-  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "spec_hair", "spec_bag", "spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=8")));
+  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "spec_hair", "spec_bag", "spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=9")));
   tex.forEach((t) => {
     t.colorSpace = NoColorSpace;
     t.anisotropy = 8;
