@@ -31863,7 +31863,7 @@ scene.add(root);
 var inverse = new Matrix4();
 var composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-var bloom = new UnrealBloomPass(new Vector2(700, 1e3), 0.28, 0.3, 1.15);
+var bloom = new UnrealBloomPass(new Vector2(700, 1e3), 0.15, 0.3, 1.15);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 var config;
@@ -31974,9 +31974,9 @@ function resize() {
   camera.updateProjectionMatrix();
 }
 async function init() {
-  config = await fetch("card-config.json?v=7").then((r) => r.json());
+  config = await fetch("card-config.json?v=8").then((r) => r.json());
   const loader = new TextureLoader();
-  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "spec_hair", "spec_bag", "spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=6")));
+  const tex = await Promise.all(["rt_base_a", "rt_base_m", "rt_base_b", "text", "line_a", "line_m", "line_b", "rt_spec_soft", "rt_spec_hard", "rt_spec_eye", "spec_hair", "spec_bag", "spec_hairline", "rt_snow", "rt_mask_bg"].map((n) => loader.loadAsync("./assets/" + n + ".png?v=8")));
   tex.forEach((t) => {
     t.colorSpace = NoColorSpace;
     t.anisotropy = 8;

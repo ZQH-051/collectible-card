@@ -21,12 +21,12 @@
     "refract": 0.0,
     "ridge": 0.5,
     "depth": 0.03,
-    "foil": 0.15,
+    "foil": 0.08,
     "cycle": false
   },
   "effects": {
-    "particles": 0.23,
-    "glow": 0.23
+    "particles": 0.08,
+    "glow": 0.10
   },
   "identity": {
     "face_box": [300, 600, 460, 350],
